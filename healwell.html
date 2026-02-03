@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<a href="index.html" style="cursor:pointer;">
+<meta charset="UTF-8">
+<title>Medical App Logo</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #eef4ff, #f9fbff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .app-name {
+    font-size: 36px;
+    font-weight: 700;
+    fill: url(#textGradient);
+  }
+
+  .tagline {
+    font-size: 14px;
+    fill: #555;
+  }
+
+  .pulse {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: pulseMove 2s infinite ease-in-out;
+  }
+
+  @keyframes pulseMove {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg width="420" height="140" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00c6ff"/>
+      <stop offset="100%" stop-color="#0072ff"/>
+    </linearGradient>
+
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0072ff"/>
+      <stop offset="100%" stop-color="#00c6ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shield -->
+  <path d="M50 20 L90 35 V70 C90 90 70 105 50 110 C30 105 10 90 10 70 V35 Z"
+        fill="url(#iconGradient)"/>
+
+  <!-- Medical Cross -->
+  <rect x="43" y="40" width="14" height="40" rx="3" fill="#ffffff"/>
+  <rect x="30" y="53" width="40" height="14" rx="3" fill="#ffffff"/>
+
+  <!-- Heart -->
+  <path d="M110 55
+           C110 45, 125 40, 135 50
+           C145 40, 160 45, 160 55
+           C160 72, 135 90, 135 90
+           C135 90, 110 72, 110 55 Z"
+        fill="#ff4d6d"/>
+
+  <!-- Pulse Line -->
+  <polyline points="110,65 120,65 125,55 135,80 145,50 150,65 160,65"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2"
+            class="pulse"/>
+
+  <!-- App Text -->
+  <text x="190" y="65" class="app-name">HealWell</text>
+  <text x="190" y="88" class="tagline">Smart • Secure • Healthcare</text>
+
+</svg>
+
+</body>
+</html>

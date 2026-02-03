@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealWell | Book Appointment</title>
+
+<style>
+:root{
+    --main:#0f766e;
+    --light:#e6fffa;
+    --dark:#134e4a;
+}
+
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#e0f2fe,#ecfeff);
+}
+
+/* Header */
+header{
+    background: linear-gradient(90deg,#0f766e,#14b8a6);
+    color:white;
+    padding:22px;
+    font-size:26px;
+    font-weight:600;
+    text-align:center;
+    letter-spacing:1px;
+}
+
+/* Layout */
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    padding:20px;
+}
+
+/* Section Title */
+.title{
+    font-size:22px;
+    margin-bottom:15px;
+    color:var(--dark);
+}
+
+/* Doctor Cards */
+.doctors{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.card{
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.1);
+    transition:.4s;
+    border:2px solid transparent;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+}
+
+.card.selected{
+    border-color: var(--main);
+    box-shadow:0 15px 40px rgba(15,118,110,0.35);
+}
+
+.card h3{
+    margin:0;
+    color:var(--main);
+}
+
+.speciality{
+    font-weight:600;
+    margin:8px 0;
+}
+
+.info{
+    font-size:14px;
+    margin:6px 0;
+    color:#444;
+}
+
+.select{
+    margin-top:15px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(90deg,#0f766e,#14b8a6);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+
+/* Form */
+.form{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.1);
+}
+
+.group{
+    margin-bottom:18px;
+}
+
+label{
+    font-weight:600;
+    display:block;
+    margin-bottom:6px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+/* Book Button */
+.book{
+    margin-top:15px;
+    width:100%;
+    padding:14px;
+    font-size:17px;
+    border:none;
+    border-radius:12px;
+    background: linear-gradient(90deg,#0f766e,#14b8a6);
+    color:white;
+    cursor:pointer;
+}
+
+/* Success Popup */
+.success{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    background: var(--light);
+    border-left:6px solid var(--main);
+    border-radius:12px;
+    font-size:16px;
+    color:var(--dark);
+}
+</style>
+</head>
+
+<body>
+
+<header>HealWell Medical App – Appointment Booking</header>
+
+<div class="container">
+
+<div class="title">Choose Your Doctor</div>
+
+<div class="doctors">
+    <div class="card" onclick="chooseDoctor(this,'Dr. Arjun Kumar')">
+        <h3>🩺 Dr. Arjun Kumar</h3>
+        <div class="speciality">Cardiologist</div>
+        <div class="info">⭐ Experience: 12 Years</div>
+        <div class="info">🏥 Hospital: Apollo Hospital</div>
+        <div class="info">📅 Available: Mon – Fri</div>
+        <button class="select">Select Doctor</button>
+    </div>
+
+    <div class="card" onclick="chooseDoctor(this,'Dr. Priya Sharma')">
+        <h3>🩺 Dr. Priya Sharma</h3>
+        <div class="speciality">Dermatologist</div>
+        <div class="info">⭐ Experience: 8 Years</div>
+        <div class="info">🏥 Hospital: Fortis Hospital</div>
+        <div class="info">📅 Available: Tue – Sat</div>
+        <button class="select">Select Doctor</button>
+    </div>
+
+    <div class="card" onclick="chooseDoctor(this,'Dr. Mohammed Ali')">
+        <h3>🩺 Dr. Mohammed Ali</h3>
+        <div class="speciality">General Physician</div>
+        <div class="info">⭐ Experience: 10 Years</div>
+        <div class="info">🏥 Hospital: City Care Hospital</div>
+        <div class="info">📅 Available: Mon – Sat</div>
+        <button class="select">Select Doctor</button>
+    </div>
+</div>
+
+<div class="title">Patient Information</div>
+
+<div class="form">
+    <div class="group">
+        <label>Patient Name</label>
+        <input type="text" id="name">
+    </div>
+
+    <div class="group">
+        <label>Age</label>
+        <input type="number" id="age">
+    </div>
+
+    <div class="group">
+        <label>Mobile Number</label>
+        <input type="tel" id="phone">
+    </div>
+
+    <div class="group">
+        <label>Appointment Date</label>
+        <input type="date" id="date">
+    </div>
+
+    <div class="group">
+        <label>Time Slot</label>
+        <select id="time">
+            <option value="">Select Time</option>
+            <option>09:00 AM</option>
+            <option>10:30 AM</option>
+            <option>12:00 PM</option>
+            <option>03:00 PM</option>
+            <option>05:00 PM</option>
+        </select>
+    </div>
+
+    <div class="group">
+        <label>Selected Doctor</label>
+        <input type="text" id="doctor" readonly>
+    </div>
+
+    <button class="book" onclick="book()">Confirm Appointment</button>
+	<a href="lab4.html">
+    <div class="success" id="success">
+        ✅ Appointment Booked Successfully! <br>
+        HealWell team will contact you shortly.
+    </div>
+<script>
+function chooseDoctor(card,name){
+    document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    document.getElementById("doctor").value = name;
+}
+
+function book(){
+    let fields=["name","age","phone","date","time","doctor"];
+    for(let f of fields){
+        if(!document.getElementById(f).value){
+            alert("Please fill all details");
+            return;
+        }
+    }
+    document.getElementById("success").style.display="block";
+}
+</script>
+
+</body>
+</html>

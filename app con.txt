@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Care-Thank You</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#f2f8ff;
+            text-align:center;
+            padding-top:80px;
+        }
+        .box{
+            background:white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #c9d8f0;
+        }
+        h2{ color:#2b65d9; }
+        p{ color:#333; font-size:14px; }
+        .btn{
+            background:#2b65d9;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            margin-top:15px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Appointment Confirmed</h2>
+        <p>Your appointment has been successfully booked.</p>
+<a href="healwell.html">
+        <p><b>Doctor:</b> Dr.hema</p>
+        <p><b>Date:</b> 28 Nov 2025</p>
+        <p><b>Time:</b> 10:30 AM</p>
+<button class="btn" onclick="alert('Taking you to home page')">Back to Home
+        </button>
+    </div>
+</body>
+</html>
